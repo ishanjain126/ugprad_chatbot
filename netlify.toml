@@ -1,0 +1,17 @@
+# Netlify configuration
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Let the frontend call a clean "/api/compass" path that maps to the function.
+[[redirects]]
+  from = "/api/compass"
+  to = "/.netlify/functions/compass"
+  status = 200
+
+# SPA fallback: serve index.html for any non-asset route.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
