@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   MessageCircle, Send, X, Sparkles, GraduationCap, Clock, IndianRupee,
   CheckCircle2, ChevronRight, ArrowLeft, BadgeCheck, Briefcase, BookOpen,
-  Star, Users, ArrowRight, Paperclip, RotateCcw, Search, Award, TrendingUp, ArrowDown, CalendarDays,
+  Star, Users, ArrowRight, Paperclip, RotateCcw, Search, Award, TrendingUp, ArrowDown, CalendarDays, AlertTriangle, Minus,
 } from "lucide-react";
 
 /* ----------------------------------------------------------------------
@@ -21,6 +21,7 @@ const CATALOG = [
     fees: "₹3.0L (EMI from ₹8,200/mo)",
     rating: 4.8,
     learners: "25,000+",
+    cohortDays: 4,
     eligibility: ["Bachelor's degree with 50%+ marks", "Maths/statistics at 10+2 or graduation level"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -37,6 +38,7 @@ const CATALOG = [
     fees: "₹3.4L (EMI from ₹9,000/mo)",
     rating: 4.7,
     learners: "14,000+",
+    cohortDays: 30,
     eligibility: ["Bachelor's with 50%+ in Engineering/Maths/Stats", "1+ year experience in a technical role recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -53,6 +55,7 @@ const CATALOG = [
     fees: "₹4.5L (EMI from ₹10,500/mo)",
     rating: 4.6,
     learners: "6,000+",
+    cohortDays: 34,
     eligibility: ["Bachelor's degree with 50%+ marks", "Maths/statistics background", "Some programming exposure recommended"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -69,6 +72,7 @@ const CATALOG = [
     fees: "₹1.5L (EMI from ₹4,500/mo)",
     rating: 4.6,
     learners: "5,500+",
+    cohortDays: 26,
     eligibility: ["Bachelor's degree", "Basic Python familiarity recommended"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -85,6 +89,7 @@ const CATALOG = [
     fees: "₹3.5L (EMI from ₹9,500/mo)",
     rating: 4.7,
     learners: "8,000+",
+    cohortDays: 4,
     eligibility: ["Bachelor's degree with 50%+ marks", "Work experience preferred"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -101,6 +106,7 @@ const CATALOG = [
     fees: "₹4.0L (EMI from ₹9,200/mo)",
     rating: 4.5,
     learners: "3,500+",
+    cohortDays: 55,
     eligibility: ["Bachelor's degree with 50%+ marks", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -117,6 +123,7 @@ const CATALOG = [
     fees: "₹5.2L (EMI from ₹12,000/mo)",
     rating: 4.6,
     learners: "2,400+",
+    cohortDays: 11,
     eligibility: ["Bachelor's degree with 50%+ marks", "Comfort with numbers"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -133,6 +140,7 @@ const CATALOG = [
     fees: "₹2.0L (EMI from ₹5,800/mo)",
     rating: 4.4,
     learners: "3,000+",
+    cohortDays: 45,
     eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -149,6 +157,7 @@ const CATALOG = [
     fees: "₹1.8L (EMI from ₹5,200/mo)",
     rating: 4.7,
     learners: "4,200+",
+    cohortDays: 19,
     eligibility: ["Bachelor's in Engineering/CS/Maths", "Python & ML basics required"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -165,8 +174,9 @@ const CATALOG = [
     fees: "₹2.4L (EMI from ₹6,500/mo)",
     rating: 4.5,
     learners: "16,000+",
-    eligibility: ["Bachelor's degree in any stream (final-year students eligible)", "No coding background required"],
-    minEducation: "bachelors",
+    cohortDays: 26,
+    eligibility: ["Open to 12th-pass and above (no degree required)", "No coding background required"],
+    minEducation: "12th",
     minExpYears: 0,
     overview: "A job-focused bootcamp that takes you from zero to full stack developer — JavaScript, React, Node.js, and databases — with portfolio projects and placement support built in.",
     curriculum: ["JavaScript & Web Fundamentals", "React Frontend Development", "Node.js & APIs", "SQL & MongoDB", "Capstone + Portfolio Sprint"],
@@ -181,6 +191,7 @@ const CATALOG = [
     fees: "₹4.5L (EMI from ₹10,500/mo)",
     rating: 4.5,
     learners: "4,200+",
+    cohortDays: 45,
     eligibility: ["Bachelor's with 50%+ in CS/IT/Engineering or BCA/B.Sc. CS", "Programming knowledge required"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -197,6 +208,7 @@ const CATALOG = [
     fees: "₹1.7L (EMI from ₹4,900/mo)",
     rating: 4.5,
     learners: "6,800+",
+    cohortDays: 34,
     eligibility: ["Bachelor's in any stream", "1+ year IT/software experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -213,6 +225,7 @@ const CATALOG = [
     fees: "₹2.1L (EMI from ₹6,000/mo)",
     rating: 4.6,
     learners: "5,100+",
+    cohortDays: 75,
     eligibility: ["Bachelor's in CS/IT/Engineering", "Basic networking knowledge helpful"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -229,6 +242,7 @@ const CATALOG = [
     fees: "₹1.9L (EMI from ₹5,500/mo)",
     rating: 4.3,
     learners: "2,200+",
+    cohortDays: 19,
     eligibility: ["Bachelor's in CS/IT/Engineering", "Programming experience required"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -245,6 +259,7 @@ const CATALOG = [
     fees: "₹2.3L (EMI from ₹6,600/mo)",
     rating: 4.6,
     learners: "4,800+",
+    cohortDays: 55,
     eligibility: ["Bachelor's in CS/IT/Engineering", "SQL & basic programming required"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -261,6 +276,7 @@ const CATALOG = [
     fees: "₹6.5L (EMI from ₹13,500/mo)",
     rating: 4.7,
     learners: "12,000+",
+    cohortDays: 90,
     eligibility: ["Bachelor's degree with 50%+ marks", "Work experience preferred, not mandatory"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -277,6 +293,7 @@ const CATALOG = [
     fees: "₹5.9L (EMI from ₹12,000/mo)",
     rating: 4.6,
     learners: "9,500+",
+    cohortDays: 11,
     eligibility: ["Bachelor's degree with 50%+ marks", "2+ years of work experience"],
     minEducation: "bachelors",
     minExpYears: 2,
@@ -293,6 +310,7 @@ const CATALOG = [
     fees: "₹2.5L (EMI from ₹6,800/mo)",
     rating: 4.5,
     learners: "7,200+",
+    cohortDays: 45,
     eligibility: ["Bachelor's degree with 50%+ marks", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -309,6 +327,7 @@ const CATALOG = [
     fees: "₹6.8L (EMI from ₹14,500/mo)",
     rating: 4.6,
     learners: "3,800+",
+    cohortDays: 45,
     eligibility: ["Bachelor's degree with 50%+ marks", "2+ years work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 2,
@@ -325,6 +344,7 @@ const CATALOG = [
     fees: "₹2.8L (EMI from ₹7,200/mo)",
     rating: 4.4,
     learners: "5,600+",
+    cohortDays: 45,
     eligibility: ["Bachelor's degree with 50%+ marks", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -341,6 +361,7 @@ const CATALOG = [
     fees: "₹3.6L (EMI from ₹9,500/mo)",
     rating: 4.5,
     learners: "2,100+",
+    cohortDays: 30,
     eligibility: ["Bachelor's degree", "3+ years of work experience"],
     minEducation: "bachelors",
     minExpYears: 3,
@@ -357,6 +378,7 @@ const CATALOG = [
     fees: "₹7.5L (EMI from ₹16,000/mo)",
     rating: 4.7,
     learners: "2,600+",
+    cohortDays: 26,
     eligibility: ["Bachelor's degree with 50%+ marks", "3+ years work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 3,
@@ -373,6 +395,7 @@ const CATALOG = [
     fees: "₹4.2L (EMI from ₹9,800/mo)",
     rating: 4.4,
     learners: "3,200+",
+    cohortDays: 45,
     eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -389,6 +412,7 @@ const CATALOG = [
     fees: "₹2.9L (EMI from ₹7,800/mo)",
     rating: 4.4,
     learners: "3,400+",
+    cohortDays: 90,
     eligibility: ["Bachelor's degree", "3+ years of work experience"],
     minEducation: "bachelors",
     minExpYears: 3,
@@ -405,6 +429,7 @@ const CATALOG = [
     fees: "₹3.1L (EMI from ₹8,400/mo)",
     rating: 4.7,
     learners: "2,900+",
+    cohortDays: 8,
     eligibility: ["Bachelor's degree", "5+ years of managerial experience"],
     minEducation: "bachelors",
     minExpYears: 5,
@@ -421,6 +446,7 @@ const CATALOG = [
     fees: "₹1.1L (EMI from ₹3,900/mo)",
     rating: 4.3,
     learners: "4,500+",
+    cohortDays: 5,
     eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -437,6 +463,7 @@ const CATALOG = [
     fees: "₹1.3L (EMI from ₹4,300/mo)",
     rating: 4.5,
     learners: "3,100+",
+    cohortDays: 19,
     eligibility: ["Bachelor's degree", "HR or people-management exposure helpful"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -453,6 +480,7 @@ const CATALOG = [
     fees: "₹1.0L (EMI from ₹3,600/mo)",
     rating: 4.4,
     learners: "2,700+",
+    cohortDays: 15,
     eligibility: ["Bachelor's degree", "2+ years work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 2,
@@ -469,6 +497,7 @@ const CATALOG = [
     fees: "₹1.6L (EMI from ₹4,800/mo)",
     rating: 4.6,
     learners: "8,500+",
+    cohortDays: 17,
     eligibility: ["Bachelor's degree with 50%+ marks", "1+ year of work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -485,6 +514,7 @@ const CATALOG = [
     fees: "₹1.2L (EMI from ₹4,000/mo)",
     rating: 4.5,
     learners: "4,100+",
+    cohortDays: 40,
     eligibility: ["Bachelor's degree", "3+ years experience, ideally in a product-adjacent role"],
     minEducation: "bachelors",
     minExpYears: 3,
@@ -501,6 +531,7 @@ const CATALOG = [
     fees: "₹1.3L (EMI from ₹4,200/mo)",
     rating: 4.4,
     learners: "3,300+",
+    cohortDays: 5,
     eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -517,6 +548,7 @@ const CATALOG = [
     fees: "₹1.2L (EMI from ₹4,200/mo)",
     rating: 4.5,
     learners: "18,000+",
+    cohortDays: 13,
     eligibility: ["Bachelor's degree in any stream", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -533,6 +565,7 @@ const CATALOG = [
     fees: "₹0.9L (EMI from ₹3,200/mo)",
     rating: 4.4,
     learners: "6,200+",
+    cohortDays: 11,
     eligibility: ["Bachelor's degree", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -549,6 +582,7 @@ const CATALOG = [
     fees: "₹1.1L (EMI from ₹3,800/mo)",
     rating: 4.4,
     learners: "3,900+",
+    cohortDays: 13,
     eligibility: ["Bachelor's degree", "1+ year experience recommended"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -565,6 +599,7 @@ const CATALOG = [
     fees: "₹1.3L (EMI from ₹4,200/mo)",
     rating: 4.3,
     learners: "5,400+",
+    cohortDays: 11,
     eligibility: ["Bachelor's degree", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -581,6 +616,7 @@ const CATALOG = [
     fees: "₹3.2L (EMI from ₹8,500/mo)",
     rating: 4.5,
     learners: "1,100+",
+    cohortDays: 9,
     eligibility: ["Bachelor's degree", "8+ years of marketing leadership experience"],
     minEducation: "bachelors",
     minExpYears: 8,
@@ -597,6 +633,7 @@ const CATALOG = [
     fees: "₹3.0L (EMI from ₹8,000/mo)",
     rating: 4.4,
     learners: "2,300+",
+    cohortDays: 17,
     eligibility: ["Bachelor's degree with 50%+ marks", "Commerce/finance background helpful"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -613,6 +650,7 @@ const CATALOG = [
     fees: "₹1.6L (EMI from ₹4,700/mo)",
     rating: 4.4,
     learners: "2,800+",
+    cohortDays: 6,
     eligibility: ["Bachelor's degree", "Finance or tech background helpful"],
     minEducation: "bachelors",
     minExpYears: 1,
@@ -629,6 +667,7 @@ const CATALOG = [
     fees: "₹1.0L (EMI from ₹3,600/mo)",
     rating: 4.5,
     learners: "4,600+",
+    cohortDays: 19,
     eligibility: ["Bachelor's degree", "Comfort with numbers; freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -645,6 +684,7 @@ const CATALOG = [
     fees: "₹1.4L (EMI from ₹4,400/mo)",
     rating: 4.4,
     learners: "3,200+",
+    cohortDays: 65,
     eligibility: ["Bachelor's degree", "Finance/commerce background recommended"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -661,6 +701,7 @@ const CATALOG = [
     fees: "₹2.6L (EMI from ₹7,000/mo)",
     rating: 4.5,
     learners: "2,000+",
+    cohortDays: 55,
     eligibility: ["Bachelor's in Commerce/Finance (or 10+2 with eligibility check)", "Freshers welcome"],
     minEducation: "bachelors",
     minExpYears: 0,
@@ -677,6 +718,7 @@ const CATALOG = [
     fees: "₹2.2L (EMI from ₹6,000/mo)",
     rating: 4.6,
     learners: "2,800+",
+    cohortDays: 19,
     eligibility: ["LL.B. or equivalent law degree (mandatory)", "Freshers welcome"],
     minEducation: "law-bachelors",
     minExpYears: 0,
@@ -693,6 +735,7 @@ const CATALOG = [
     fees: "₹2.2L (EMI from ₹6,000/mo)",
     rating: 4.5,
     learners: "1,400+",
+    cohortDays: 13,
     eligibility: ["LL.B. or equivalent law degree (mandatory)", "Freshers welcome"],
     minEducation: "law-bachelors",
     minExpYears: 0,
@@ -709,6 +752,7 @@ const CATALOG = [
     fees: "₹2.2L (EMI from ₹6,000/mo)",
     rating: 4.5,
     learners: "1,100+",
+    cohortDays: 21,
     eligibility: ["LL.B. or equivalent law degree (mandatory)", "Freshers welcome"],
     minEducation: "law-bachelors",
     minExpYears: 0,
@@ -725,6 +769,7 @@ const CATALOG = [
     fees: "₹9.5L (EMI from ₹19,000/mo)",
     rating: 4.7,
     learners: "1,200+",
+    cohortDays: 34,
     eligibility: ["Master's degree (mandatory)", "5+ years of senior managerial experience"],
     minEducation: "masters",
     minExpYears: 5,
@@ -741,6 +786,7 @@ const CATALOG = [
     fees: "₹12.5L (EMI from ₹24,000/mo)",
     rating: 4.6,
     learners: "600+",
+    cohortDays: 30,
     eligibility: ["Bachelor's degree", "5+ years of managerial experience"],
     minEducation: "bachelors",
     minExpYears: 5,
@@ -757,6 +803,7 @@ const CATALOG = [
     fees: "₹4.8L (EMI from ₹11,000/mo)",
     rating: 4.6,
     learners: "900+",
+    cohortDays: 13,
     eligibility: ["Bachelor's degree", "10+ years experience with leadership responsibility"],
     minEducation: "bachelors",
     minExpYears: 10,
@@ -773,6 +820,7 @@ const CATALOG = [
     fees: "₹5.2L (EMI from ₹12,000/mo)",
     rating: 4.7,
     learners: "700+",
+    cohortDays: 40,
     eligibility: ["Bachelor's degree in a technical field", "10+ years experience, senior tech leadership"],
     minEducation: "bachelors",
     minExpYears: 10,
@@ -789,6 +837,7 @@ const CATALOG = [
     fees: "₹11.0L (EMI from ₹21,000/mo)",
     rating: 4.5,
     learners: "400+",
+    cohortDays: 40,
     eligibility: ["Master's degree (mandatory)", "3+ years of relevant experience"],
     minEducation: "masters",
     minExpYears: 3,
@@ -805,6 +854,7 @@ const CATALOG = [
     fees: "₹3.4L (EMI from ₹9,000/mo)",
     rating: 4.5,
     learners: "800+",
+    cohortDays: 13,
     eligibility: ["Bachelor's degree", "8+ years experience, senior product leadership"],
     minEducation: "bachelors",
     minExpYears: 8,
@@ -812,10 +862,859 @@ const CATALOG = [
     curriculum: ["Product Org Design", "Portfolio Strategy", "Product P&L", "Executive Influence", "Capstone"],
     outcomes: ["CPO-track curriculum", "Senior product cohort", "Executive leadership focus"],
   },
+  {
+    id: "ds-iitm",
+    title: "Advanced Programming & Data Science",
+    partner: "IIT Madras (Pravartak)",
+    category: "Data Science & AI",
+    duration: "12 months · Online",
+    fees: "₹3.2L (EMI from ₹8,800/mo)",
+    rating: 4.7,
+    learners: "6,500+",
+    cohortDays: 34,
+    eligibility: ["Bachelor's with 50%+ marks", "Basic maths comfort"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "A rigorous data science programme certified by IIT Madras's Pravartak, blending strong fundamentals with applied projects.",
+    curriculum: ["Programming Foundations", "Statistics", "Machine Learning", "Deep Learning", "Capstone"],
+    outcomes: ["IIT Madras certification", "Strong fundamentals focus", "Applied project portfolio"],
+  },
+  {
+    id: "nlp-iiitb",
+    title: "Advanced Certificate in NLP",
+    partner: "IIIT Bangalore",
+    category: "Data Science & AI",
+    duration: "6 months · Online",
+    fees: "₹1.7L (EMI from ₹4,900/mo)",
+    rating: 4.5,
+    learners: "2,600+",
+    cohortDays: 6,
+    eligibility: ["Bachelor's in CS/Engineering", "Python & ML basics required"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "A focused NLP certificate covering transformers, embeddings, and language applications for those who already know ML basics.",
+    curriculum: ["Text Processing", "Word Embeddings", "Transformers", "LLM Applications", "Capstone"],
+    outcomes: ["IIIT-B certification", "NLP specialisation", "For those with ML basics"],
+  },
+  {
+    id: "ai-iitr",
+    title: "Professional Certificate in Applied AI",
+    partner: "IIT Roorkee",
+    category: "Data Science & AI",
+    duration: "11 months · Online",
+    fees: "₹2.8L (EMI from ₹7,600/mo)",
+    rating: 4.6,
+    learners: "3,400+",
+    cohortDays: 26,
+    eligibility: ["Bachelor's degree", "Maths/programming aptitude"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "An applied AI programme from IIT Roorkee balancing theory with hands-on deployment of AI systems.",
+    curriculum: ["AI Foundations", "Machine Learning", "Computer Vision", "AI Deployment", "Capstone"],
+    outcomes: ["IIT Roorkee certification", "Applied AI focus", "Deployment-oriented"],
+  },
+  {
+    id: "analytics-imt",
+    title: "PG Certificate in Business Analytics",
+    partner: "IMT Ghaziabad",
+    category: "Data Science & AI",
+    duration: "9 months · Online",
+    fees: "₹1.9L (EMI from ₹5,500/mo)",
+    rating: 4.4,
+    learners: "4,100+",
+    cohortDays: 11,
+    eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "A management-flavoured analytics programme for professionals who want to drive decisions with data without becoming engineers.",
+    curriculum: ["Data Analysis", "Visualisation", "Predictive Analytics", "Business Cases", "Capstone"],
+    outcomes: ["IMT Ghaziabad certificate", "Decision-focused", "For working professionals"],
+  },
+  {
+    id: "ds-careertrack",
+    title: "Data Scientist Career Track",
+    partner: "upGrad, with hiring partners",
+    category: "Data Science & AI",
+    duration: "14 months · Online",
+    fees: "₹3.6L (EMI from ₹9,400/mo)",
+    rating: 4.6,
+    learners: "9,800+",
+    cohortDays: 90,
+    eligibility: ["Open to 12th-pass and above (no degree required)", "No prior coding needed"],
+    minEducation: "12th",
+    minExpYears: 0,
+    overview: "An end-to-end, placement-backed track that takes complete beginners to job-ready data scientists with guaranteed interview support.",
+    curriculum: ["Python & SQL", "Statistics & ML", "Deep Learning", "Deployment", "Placement Bootcamp"],
+    outcomes: ["Placement support", "Beginner-friendly", "Job-ready portfolio"],
+  },
+  {
+    id: "genai-iitg",
+    title: "Advanced Certificate in Generative AI & LLMs",
+    partner: "IIT Guwahati",
+    category: "Data Science & AI",
+    duration: "7 months · Online",
+    fees: "₹2.0L (EMI from ₹5,800/mo)",
+    rating: 4.6,
+    learners: "3,100+",
+    cohortDays: 30,
+    eligibility: ["Bachelor's in a technical field", "Python familiarity required"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "A deeper GenAI programme from IIT Guwahati covering LLM internals, fine-tuning, and agentic systems for technical professionals.",
+    curriculum: ["LLM Internals", "Fine-tuning", "RAG Systems", "AI Agents", "Capstone"],
+    outcomes: ["IIT Guwahati certification", "Deeper than intro GenAI", "For technical folks"],
+  },
+  {
+    id: "backend-cert",
+    title: "Professional Certificate in Backend Engineering",
+    partner: "upGrad, with industry mentors",
+    category: "Software & Tech",
+    duration: "9 months · Online",
+    fees: "₹2.0L (EMI from ₹5,800/mo)",
+    rating: 4.4,
+    learners: "5,200+",
+    cohortDays: 8,
+    eligibility: ["Bachelor's in any stream", "Basic programming helpful"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Server-side engineering with Java/Node, databases, and system design for those targeting backend developer roles.",
+    curriculum: ["Programming Foundations", "APIs & Databases", "System Design", "Microservices", "Capstone"],
+    outcomes: ["Backend role focus", "System design coverage", "Portfolio projects"],
+  },
+  {
+    id: "frontend-cert",
+    title: "Professional Certificate in Frontend Engineering",
+    partner: "upGrad, with industry mentors",
+    category: "Software & Tech",
+    duration: "8 months · Online",
+    fees: "₹1.8L (EMI from ₹5,200/mo)",
+    rating: 4.4,
+    learners: "4,600+",
+    cohortDays: 4,
+    eligibility: ["Open to 12th-pass and above (no degree required)", "No coding background required"],
+    minEducation: "12th",
+    minExpYears: 0,
+    overview: "Modern frontend with React, TypeScript, and UI engineering for those entering web development.",
+    curriculum: ["HTML/CSS/JS", "React & TypeScript", "State Management", "Performance", "Capstone"],
+    outcomes: ["Frontend role focus", "Modern React stack", "Job-ready portfolio"],
+  },
+  {
+    id: "qa-automation",
+    title: "Certificate in QA & Test Automation",
+    partner: "upGrad, with industry experts",
+    category: "Software & Tech",
+    duration: "6 months · Online",
+    fees: "₹1.3L (EMI from ₹4,300/mo)",
+    rating: 4.3,
+    learners: "2,900+",
+    cohortDays: 8,
+    eligibility: ["Open to 12th-pass and above (no degree required)", "Logical aptitude"],
+    minEducation: "12th",
+    minExpYears: 0,
+    overview: "Manual and automated testing with Selenium and modern QA pipelines for those entering quality engineering.",
+    curriculum: ["Testing Foundations", "Selenium", "API Testing", "CI/CD for QA", "Capstone"],
+    outcomes: ["QA role focus", "Automation skills", "Short track"],
+  },
+  {
+    id: "dataeng-careertrack",
+    title: "Data Engineering Career Track",
+    partner: "upGrad, with hiring partners",
+    category: "Software & Tech",
+    duration: "11 months · Online",
+    fees: "₹2.7L (EMI from ₹7,400/mo)",
+    rating: 4.6,
+    learners: "4,300+",
+    cohortDays: 55,
+    eligibility: ["Bachelor's in CS/IT/Engineering", "SQL & programming basics"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Pipelines at scale — Spark, cloud warehouses, and orchestration — with placement support for data engineering roles.",
+    curriculum: ["Big Data", "Spark", "Cloud Warehousing", "Orchestration", "Placement Bootcamp"],
+    outcomes: ["Placement support", "High-demand skills", "Engineer-to-data bridge"],
+  },
+  {
+    id: "cloud-aws-cert",
+    title: "Professional Certificate in AWS Cloud Architecture",
+    partner: "upGrad, AWS-aligned",
+    category: "Software & Tech",
+    duration: "7 months · Online",
+    fees: "₹1.8L (EMI from ₹5,200/mo)",
+    rating: 4.5,
+    learners: "3,800+",
+    cohortDays: 11,
+    eligibility: ["Bachelor's degree", "1+ year IT experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "AWS-focused cloud architecture and certification prep for professionals moving into cloud roles.",
+    curriculum: ["AWS Core", "Networking", "Security", "Architecture Patterns", "Capstone"],
+    outcomes: ["AWS cert prep", "Cloud architect focus", "Hands-on labs"],
+  },
+  {
+    id: "mern-bootcamp",
+    title: "MERN Stack Developer Bootcamp",
+    partner: "upGrad, with hiring partners",
+    category: "Software & Tech",
+    duration: "9 months · Online",
+    fees: "₹2.2L (EMI from ₹6,200/mo)",
+    rating: 4.5,
+    learners: "7,100+",
+    cohortDays: 26,
+    eligibility: ["Open to 12th-pass and above (no degree required)", "No coding background required"],
+    minEducation: "12th",
+    minExpYears: 0,
+    overview: "A focused MERN (Mongo, Express, React, Node) bootcamp with placement support for full stack JavaScript roles.",
+    curriculum: ["JavaScript", "React", "Node & Express", "MongoDB", "Capstone + Placement"],
+    outcomes: ["Placement support", "Full stack JS", "Project portfolio"],
+  },
+  {
+    id: "devops-cert",
+    title: "Professional Certificate in DevOps & SRE",
+    partner: "IIIT Bangalore",
+    category: "Software & Tech",
+    duration: "8 months · Online",
+    fees: "₹2.1L (EMI from ₹6,000/mo)",
+    rating: 4.5,
+    learners: "3,200+",
+    cohortDays: 19,
+    eligibility: ["Bachelor's in CS/IT/Engineering", "1+ year IT experience"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Reliability engineering, observability, and automation for professionals moving into DevOps/SRE roles.",
+    curriculum: ["Linux & Networking", "CI/CD", "Kubernetes", "Observability", "Capstone"],
+    outcomes: ["IIIT-B certification", "SRE/DevOps focus", "High-demand skills"],
+  },
+  {
+    id: "mba-ssbm",
+    title: "Master of Business Administration",
+    partner: "Swiss School of Business & Management",
+    category: "MBA & Management",
+    duration: "12 months · Online",
+    fees: "₹3.4L (EMI from ₹9,000/mo)",
+    rating: 4.4,
+    learners: "2,700+",
+    cohortDays: 75,
+    eligibility: ["Bachelor's degree", "2+ years work experience"],
+    minEducation: "bachelors",
+    minExpYears: 2,
+    overview: "A European MBA for working professionals wanting an international credential in a single year.",
+    curriculum: ["Strategy", "Finance", "Marketing", "Operations", "Project"],
+    outcomes: ["European MBA", "One-year completion", "International cohort"],
+  },
+  {
+    id: "mba-edgewood",
+    title: "MBA",
+    partner: "Edgewood College, USA",
+    category: "MBA & Management",
+    duration: "15 months · Online",
+    fees: "₹5.4L (EMI from ₹11,800/mo)",
+    rating: 4.4,
+    learners: "1,900+",
+    cohortDays: 45,
+    eligibility: ["Bachelor's degree with 50%+ marks", "2+ years work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 2,
+    overview: "A US MBA with a values-driven curriculum for professionals seeking an American degree and global perspective.",
+    curriculum: ["Leadership", "Finance", "Marketing Analytics", "Operations", "Capstone"],
+    outcomes: ["Accredited US MBA", "Values-driven curriculum", "Global perspective"],
+  },
+  {
+    id: "emba-iimk",
+    title: "Executive Post Graduate Programme in Management",
+    partner: "IIM Kozhikode",
+    category: "MBA & Management",
+    duration: "24 months · Online + campus",
+    fees: "₹6.0L (EMI from ₹13,000/mo)",
+    rating: 4.7,
+    learners: "4,400+",
+    cohortDays: 30,
+    eligibility: ["Bachelor's with 50%+ marks", "3+ years of work experience"],
+    minEducation: "bachelors",
+    minExpYears: 3,
+    overview: "A flagship executive management programme from IIM Kozhikode with campus immersions, for experienced professionals.",
+    curriculum: ["Management Core", "Strategy", "Finance", "Leadership", "Campus Immersion"],
+    outcomes: ["IIM Kozhikode alumni status", "Campus immersions", "Experienced cohort"],
+  },
+  {
+    id: "pgp-management",
+    title: "PG Programme in Management",
+    partner: "upGrad with Sri Sharada Institute",
+    category: "MBA & Management",
+    duration: "24 months · Online",
+    fees: "₹2.3L (EMI from ₹6,300/mo)",
+    rating: 4.3,
+    learners: "6,200+",
+    cohortDays: 45,
+    eligibility: ["Bachelor's degree", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "An AICTE-approved PG management programme as an accessible, affordable alternative to an MBA for early-career professionals.",
+    curriculum: ["Management Principles", "Marketing", "Finance", "HR", "Specialisation"],
+    outcomes: ["AICTE-approved PGDM", "Affordable", "Freshers eligible"],
+  },
+  {
+    id: "mba-dual-ggu",
+    title: "Dual MBA (India + US)",
+    partner: "upGrad + Golden Gate University",
+    category: "MBA & Management",
+    duration: "24 months · Online",
+    fees: "₹7.2L (EMI from ₹15,500/mo)",
+    rating: 4.5,
+    learners: "2,100+",
+    cohortDays: 11,
+    eligibility: ["Bachelor's with 50%+ marks", "2+ years work experience"],
+    minEducation: "bachelors",
+    minExpYears: 2,
+    overview: "A dual-credential MBA combining an Indian degree with a US MBA from Golden Gate for those wanting both.",
+    curriculum: ["Management Core", "Global Strategy", "Finance", "US Electives", "Capstone"],
+    outcomes: ["Dual India+US credential", "Broader recognition", "Global network"],
+  },
+  {
+    id: "mba-marketing-jindal",
+    title: "MBA in Marketing",
+    partner: "O.P. Jindal Global University",
+    category: "MBA & Management",
+    duration: "12 months · Online",
+    fees: "₹2.6L (EMI from ₹7,000/mo)",
+    rating: 4.4,
+    learners: "3,300+",
+    cohortDays: 11,
+    eligibility: ["Bachelor's with 50%+ marks", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "A UGC-entitled MBA with a marketing specialisation for those targeting brand, digital, and product marketing roles.",
+    curriculum: ["Marketing Management", "Consumer Behaviour", "Digital Marketing", "Brand Strategy", "Capstone"],
+    outcomes: ["UGC-entitled MBA", "Marketing specialisation", "Freshers eligible"],
+  },
+  {
+    id: "mba-finance-jindal",
+    title: "MBA in Finance",
+    partner: "O.P. Jindal Global University",
+    category: "MBA & Management",
+    duration: "12 months · Online",
+    fees: "₹2.6L (EMI from ₹7,000/mo)",
+    rating: 4.4,
+    learners: "3,500+",
+    cohortDays: 34,
+    eligibility: ["Bachelor's with 50%+ marks", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "A UGC-entitled MBA with a finance specialisation for those targeting corporate finance and investment roles.",
+    curriculum: ["Corporate Finance", "Investments", "Financial Modelling", "Risk Management", "Capstone"],
+    outcomes: ["UGC-entitled MBA", "Finance specialisation", "Freshers eligible"],
+  },
+  {
+    id: "leadership-iimk",
+    title: "Senior Leadership Programme",
+    partner: "IIM Kozhikode",
+    category: "Management & Leadership",
+    duration: "12 months · Online + campus",
+    fees: "₹3.8L (EMI from ₹9,800/mo)",
+    rating: 4.6,
+    learners: "2,200+",
+    cohortDays: 75,
+    eligibility: ["Bachelor's degree", "8+ years of experience"],
+    minEducation: "bachelors",
+    minExpYears: 8,
+    overview: "A senior leadership programme for experienced managers preparing for director and VP roles, with campus immersions.",
+    curriculum: ["Strategic Leadership", "Organisational Design", "Finance for Leaders", "Change Management", "Capstone"],
+    outcomes: ["IIM Kozhikode alumni status", "Director/VP track", "Senior cohort"],
+  },
+  {
+    id: "opsmgmt-cert",
+    title: "Certificate in Operations Management",
+    partner: "upGrad, with industry experts",
+    category: "Management & Leadership",
+    duration: "6 months · Online",
+    fees: "₹1.2L (EMI from ₹4,200/mo)",
+    rating: 4.3,
+    learners: "3,100+",
+    cohortDays: 75,
+    eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Operations, quality, and process management for professionals growing into operations roles.",
+    curriculum: ["Operations Strategy", "Quality Management", "Lean & Six Sigma", "Process Design", "Capstone"],
+    outcomes: ["Operations career growth", "Lean/Six Sigma exposure", "Short track"],
+  },
+  {
+    id: "projectmgmt-cert",
+    title: "Certificate in Project Management",
+    partner: "Duke Corporate Education",
+    category: "Management & Leadership",
+    duration: "6 months · Online",
+    fees: "₹1.4L (EMI from ₹4,400/mo)",
+    rating: 4.5,
+    learners: "4,200+",
+    cohortDays: 4,
+    eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "PMP-aligned project management with Duke CE for professionals taking on delivery and program ownership.",
+    curriculum: ["Project Lifecycle", "Agile & Scrum", "Risk Management", "Stakeholder Mgmt", "Capstone"],
+    outcomes: ["Duke CE certificate", "PMP-aligned", "Delivery role focus"],
+  },
+  {
+    id: "agile-cert",
+    title: "Certificate in Agile & Scrum Leadership",
+    partner: "upGrad, with industry experts",
+    category: "Management & Leadership",
+    duration: "5 months · Online",
+    fees: "₹1.0L (EMI from ₹3,600/mo)",
+    rating: 4.3,
+    learners: "2,800+",
+    cohortDays: 55,
+    eligibility: ["Bachelor's degree", "2+ years work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 2,
+    overview: "Agile delivery and Scrum leadership for those moving into Scrum Master and agile coaching roles.",
+    curriculum: ["Agile Foundations", "Scrum", "Kanban", "Agile Coaching", "Capstone"],
+    outcomes: ["Scrum Master focus", "Agile coaching", "Short track"],
+  },
+  {
+    id: "pm-careertrack",
+    title: "Product Management Career Track",
+    partner: "upGrad, with product leaders",
+    category: "Product Management",
+    duration: "11 months · Online",
+    fees: "₹1.8L (EMI from ₹5,200/mo)",
+    rating: 4.5,
+    learners: "6,600+",
+    cohortDays: 40,
+    eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "An end-to-end PM track with placement support, taking analysts and engineers into associate PM roles.",
+    curriculum: ["Product Discovery", "Roadmapping", "Metrics", "GTM", "Placement Bootcamp"],
+    outcomes: ["Placement support", "APM role focus", "Mentored by PMs"],
+  },
+  {
+    id: "aipm-duke",
+    title: "Certificate in AI Product Management",
+    partner: "Duke Corporate Education",
+    category: "Product Management",
+    duration: "6 months · Online",
+    fees: "₹1.5L (EMI from ₹4,500/mo)",
+    rating: 4.6,
+    learners: "3,200+",
+    cohortDays: 30,
+    eligibility: ["Bachelor's degree", "2+ years experience, product or tech-adjacent"],
+    minEducation: "bachelors",
+    minExpYears: 2,
+    overview: "Product management for AI-powered products — model lifecycles, data, and AI ethics — for PMs moving into AI products.",
+    curriculum: ["AI Product Strategy", "Working with ML Teams", "Data & Metrics", "AI Ethics", "Capstone"],
+    outcomes: ["Duke CE certificate", "AI product focus", "Fast-growing niche"],
+  },
+  {
+    id: "techpm-cert",
+    title: "Certificate in Technical Product Management",
+    partner: "upGrad, with product leaders",
+    category: "Product Management",
+    duration: "7 months · Online",
+    fees: "₹1.4L (EMI from ₹4,300/mo)",
+    rating: 4.4,
+    learners: "2,900+",
+    cohortDays: 19,
+    eligibility: ["Bachelor's in a technical field", "2+ years experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 2,
+    overview: "Technical PM skills — APIs, architecture literacy, and platform thinking — for engineers moving into product.",
+    curriculum: ["Technical Foundations", "APIs & Platforms", "System Thinking", "Product Strategy", "Capstone"],
+    outcomes: ["Technical PM focus", "Engineer-to-PM", "Platform thinking"],
+  },
+  {
+    id: "seo-cert",
+    title: "Certificate in SEO & Content Marketing",
+    partner: "MICA, Ahmedabad",
+    category: "Digital Marketing",
+    duration: "5 months · Online",
+    fees: "₹0.9L (EMI from ₹3,200/mo)",
+    rating: 4.3,
+    learners: "4,800+",
+    cohortDays: 17,
+    eligibility: ["Bachelor's degree", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Organic growth through SEO and content for those specialising in content and inbound marketing.",
+    curriculum: ["SEO Fundamentals", "Content Strategy", "Keyword Research", "Analytics", "Capstone"],
+    outcomes: ["MICA certificate", "Content/SEO focus", "Short track"],
+  },
+  {
+    id: "socialmedia-cert",
+    title: "Certificate in Social Media & Influencer Marketing",
+    partner: "MICA, Ahmedabad",
+    category: "Digital Marketing",
+    duration: "5 months · Online",
+    fees: "₹0.9L (EMI from ₹3,200/mo)",
+    rating: 4.3,
+    learners: "5,200+",
+    cohortDays: 75,
+    eligibility: ["Bachelor's degree", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Social and influencer marketing for those targeting social media manager and creator-economy roles.",
+    curriculum: ["Social Strategy", "Content Creation", "Influencer Marketing", "Paid Social", "Capstone"],
+    outcomes: ["MICA certificate", "Social/influencer focus", "Creator economy"],
+  },
+  {
+    id: "ecommerce-cert",
+    title: "Certificate in E-commerce & Marketplace Marketing",
+    partner: "upGrad, with industry experts",
+    category: "Digital Marketing",
+    duration: "6 months · Online",
+    fees: "₹1.1L (EMI from ₹3,800/mo)",
+    rating: 4.2,
+    learners: "2,400+",
+    cohortDays: 21,
+    eligibility: ["Bachelor's degree", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Selling and growth on Amazon, Flipkart, and D2C for those entering e-commerce marketing.",
+    curriculum: ["Marketplace Strategy", "Listing Optimisation", "Ads", "D2C Growth", "Capstone"],
+    outcomes: ["E-commerce focus", "Marketplace skills", "Practical projects"],
+  },
+  {
+    id: "martech-cert",
+    title: "Certificate in Marketing Analytics & MarTech",
+    partner: "MICA, Ahmedabad",
+    category: "Digital Marketing",
+    duration: "7 months · Online",
+    fees: "₹1.3L (EMI from ₹4,200/mo)",
+    rating: 4.4,
+    learners: "3,100+",
+    cohortDays: 55,
+    eligibility: ["Bachelor's degree", "Comfort with numbers"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Data-driven marketing — attribution, dashboards, and the modern martech stack — for analytical marketers.",
+    curriculum: ["Marketing Analytics", "Attribution", "Dashboards", "MarTech Stack", "Capstone"],
+    outcomes: ["MICA certificate", "Analytics focus", "Differentiates marketers"],
+  },
+  {
+    id: "cfa-prep",
+    title: "CFA Programme Prep Track",
+    partner: "upGrad, with finance experts",
+    category: "Finance & Accounting",
+    duration: "18 months · Online",
+    fees: "₹2.0L (EMI from ₹5,800/mo)",
+    rating: 4.4,
+    learners: "2,600+",
+    cohortDays: 40,
+    eligibility: ["Bachelor's degree", "Finance/commerce background recommended"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Structured preparation toward the CFA charter for those targeting investment management and research.",
+    curriculum: ["Ethics", "Quantitative Methods", "Equity & Fixed Income", "Portfolio Mgmt", "Mock Exams"],
+    outcomes: ["CFA exam preparation", "Investment career", "Global credential path"],
+  },
+  {
+    id: "wealthmgmt-cert",
+    title: "Certificate in Wealth Management",
+    partner: "upGrad, with finance experts",
+    category: "Finance & Accounting",
+    duration: "6 months · Online",
+    fees: "₹1.1L (EMI from ₹3,800/mo)",
+    rating: 4.3,
+    learners: "2,200+",
+    cohortDays: 11,
+    eligibility: ["Bachelor's degree", "1+ year experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Personal finance, portfolios, and advisory skills for those entering wealth management and financial advisory.",
+    curriculum: ["Personal Finance", "Portfolio Construction", "Tax Planning", "Advisory Skills", "Capstone"],
+    outcomes: ["Wealth advisory focus", "Practical skills", "Short track"],
+  },
+  {
+    id: "risk-cert",
+    title: "Certificate in Financial Risk Management",
+    partner: "upGrad, with finance experts",
+    category: "Finance & Accounting",
+    duration: "7 months · Online",
+    fees: "₹1.4L (EMI from ₹4,400/mo)",
+    rating: 4.4,
+    learners: "1,900+",
+    cohortDays: 34,
+    eligibility: ["Bachelor's degree", "Comfort with numbers"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Credit, market, and operational risk for professionals moving into risk and compliance functions.",
+    curriculum: ["Risk Foundations", "Credit Risk", "Market Risk", "Operational Risk", "Capstone"],
+    outcomes: ["Risk/compliance focus", "Quantitative skills", "Banking-relevant"],
+  },
+  {
+    id: "msc-finance-ljmu",
+    title: "M.Sc. in Finance",
+    partner: "Liverpool John Moores University, UK",
+    category: "Finance & Accounting",
+    duration: "18 months · Online",
+    fees: "₹4.2L (EMI from ₹9,800/mo)",
+    rating: 4.5,
+    learners: "2,100+",
+    cohortDays: 17,
+    eligibility: ["Bachelor's with 50%+ marks", "Commerce/finance background helpful"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "A UK master's in finance for those wanting a foreign postgraduate degree in corporate finance and markets.",
+    curriculum: ["Corporate Finance", "Financial Markets", "Investment Analysis", "Research Methods", "Dissertation"],
+    outcomes: ["WES-recognised UK master's", "Corporate finance focus", "PhD-eligible"],
+  },
+  {
+    id: "llm-corporate-jindal",
+    title: "LL.M. in Business & Corporate Law",
+    partner: "O.P. Jindal Global University",
+    category: "Law",
+    duration: "12 months · Online",
+    fees: "₹2.2L (EMI from ₹6,000/mo)",
+    rating: 4.5,
+    learners: "1,600+",
+    cohortDays: 45,
+    eligibility: ["LL.B. or equivalent law degree (mandatory)", "Freshers welcome"],
+    minEducation: "law-bachelors",
+    minExpYears: 0,
+    overview: "An LL.M. spanning corporate governance, contracts, and business regulation for law graduates entering corporate practice.",
+    curriculum: ["Corporate Governance", "Contract Law", "Competition Law", "Compliance", "Research Paper"],
+    outcomes: ["UGC-entitled LL.M.", "Corporate practice focus", "Specialist credential"],
+  },
+  {
+    id: "paralegal-cert",
+    title: "Certificate in Corporate Legal Operations",
+    partner: "upGrad, with legal experts",
+    category: "Law",
+    duration: "6 months · Online",
+    fees: "₹1.0L (EMI from ₹3,600/mo)",
+    rating: 4.2,
+    learners: "1,400+",
+    cohortDays: 40,
+    eligibility: ["Bachelor's degree in any stream", "No law degree required"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Legal operations, contract administration, and compliance support for non-lawyers entering corporate legal teams.",
+    curriculum: ["Legal Operations", "Contract Administration", "Compliance Basics", "Legal Tech", "Capstone"],
+    outcomes: ["For non-lawyers", "Legal ops focus", "Corporate legal teams"],
+  },
+  {
+    id: "dba-edgewood",
+    title: "Doctor of Business Administration",
+    partner: "Edgewood College, USA",
+    category: "Doctorate & Executive",
+    duration: "36 months · Online",
+    fees: "₹9.0L (EMI from ₹18,000/mo)",
+    rating: 4.5,
+    learners: "700+",
+    cohortDays: 7,
+    eligibility: ["Master's degree (mandatory)", "5+ years of senior experience"],
+    minEducation: "masters",
+    minExpYears: 5,
+    overview: "A US practitioner doctorate for senior leaders seeking the 'Dr.' title and applied research authority.",
+    curriculum: ["Research Methods", "Applied Strategy", "Data Analysis", "Dissertation"],
+    outcomes: ["US DBA", "'Dr.' title", "Senior cohort"],
+  },
+  {
+    id: "cfo-program",
+    title: "Chief Financial Officer Programme",
+    partner: "upGrad, with finance leaders",
+    category: "Doctorate & Executive",
+    duration: "9 months · Online",
+    fees: "₹3.6L (EMI from ₹9,400/mo)",
+    rating: 4.5,
+    learners: "800+",
+    cohortDays: 34,
+    eligibility: ["Bachelor's degree", "10+ years of finance leadership experience"],
+    minEducation: "bachelors",
+    minExpYears: 10,
+    overview: "A senior programme for finance leaders preparing for CFO and VP-Finance roles — capital strategy, governance, and board reporting.",
+    curriculum: ["Capital Strategy", "Financial Governance", "Investor Relations", "Board Reporting", "Capstone"],
+    outcomes: ["CFO-track", "Senior finance cohort", "Board-level focus"],
+  },
+  {
+    id: "chro-program",
+    title: "Chief Human Resources Officer Programme",
+    partner: "upGrad, with HR leaders",
+    category: "Doctorate & Executive",
+    duration: "9 months · Online",
+    fees: "₹3.2L (EMI from ₹8,500/mo)",
+    rating: 4.4,
+    learners: "600+",
+    cohortDays: 65,
+    eligibility: ["Bachelor's degree", "10+ years of HR leadership experience"],
+    minEducation: "bachelors",
+    minExpYears: 10,
+    overview: "A senior programme for HR leaders preparing for CHRO roles — talent strategy, org design, and culture at scale.",
+    curriculum: ["Talent Strategy", "Org Design", "Culture & Change", "HR Analytics", "Capstone"],
+    outcomes: ["CHRO-track", "Senior HR cohort", "Strategic focus"],
+  },
+  {
+    id: "ux-design-cert",
+    title: "Certificate in UI/UX Design",
+    partner: "upGrad, with design mentors",
+    category: "Software & Tech",
+    duration: "7 months · Online",
+    fees: "₹1.6L (EMI from ₹4,700/mo)",
+    rating: 4.4,
+    learners: "5,400+",
+    cohortDays: 45,
+    eligibility: ["Bachelor's in any stream", "No design background required"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "User research, wireframing, and design systems for those entering product design and UX roles.",
+    curriculum: ["Design Thinking", "User Research", "Wireframing", "Design Systems", "Portfolio"],
+    outcomes: ["UX role focus", "Portfolio-based", "Beginner-friendly"],
+  },
+  {
+    id: "ds-msu",
+    title: "M.Sc. in Data Science",
+    partner: "Michigan State University, USA",
+    category: "Data Science & AI",
+    duration: "20 months · Online",
+    fees: "₹5.6L (EMI from ₹12,500/mo)",
+    rating: 4.6,
+    learners: "1,800+",
+    cohortDays: 19,
+    eligibility: ["Bachelor's with 50%+ marks", "Maths/programming background"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "A US master's in data science from a top-100 global university for those wanting a strong American STEM degree.",
+    curriculum: ["Statistics", "Machine Learning", "Big Data", "Research Methods", "Dissertation"],
+    outcomes: ["US STEM master's", "Top-100 university", "PhD-eligible"],
+  },
+  {
+    id: "businessanalytics-iitr",
+    title: "Certificate in Business Analytics",
+    partner: "IIT Roorkee",
+    category: "Data Science & AI",
+    duration: "8 months · Online",
+    fees: "₹1.9L (EMI from ₹5,500/mo)",
+    rating: 4.5,
+    learners: "3,000+",
+    cohortDays: 45,
+    eligibility: ["Bachelor's degree", "1+ year work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "Analytics for business decisions from IIT Roorkee, for managers turning data into strategy.",
+    curriculum: ["Data Analysis", "Visualisation", "Predictive Models", "Business Cases", "Capstone"],
+    outcomes: ["IIT Roorkee certificate", "Decision-focused", "For managers"],
+  },
+  {
+    id: "strategy-iimk",
+    title: "Certificate in Business Strategy",
+    partner: "IIM Kozhikode",
+    category: "Management & Leadership",
+    duration: "6 months · Online",
+    fees: "₹1.5L (EMI from ₹4,500/mo)",
+    rating: 4.6,
+    learners: "2,700+",
+    cohortDays: 90,
+    eligibility: ["Bachelor's degree", "3+ years work experience recommended"],
+    minEducation: "bachelors",
+    minExpYears: 3,
+    overview: "Strategic thinking and competitive analysis from IIM Kozhikode for managers stepping into strategy roles.",
+    curriculum: ["Competitive Strategy", "Business Models", "Strategic Analysis", "Execution", "Capstone"],
+    outcomes: ["IIM Kozhikode certificate", "Strategy focus", "For managers"],
+  },
+  {
+    id: "entrepreneurship-cert",
+    title: "Certificate in Entrepreneurship",
+    partner: "upGrad, with founders",
+    category: "Management & Leadership",
+    duration: "6 months · Online",
+    fees: "₹1.2L (EMI from ₹4,200/mo)",
+    rating: 4.3,
+    learners: "3,400+",
+    cohortDays: 34,
+    eligibility: ["Bachelor's degree", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "From idea to launch — business models, fundraising, and go-to-market — for aspiring founders.",
+    curriculum: ["Ideation", "Business Models", "Fundraising", "Go-to-Market", "Pitch"],
+    outcomes: ["Founder focus", "Pitch-ready", "Mentored by founders"],
+  },
+  {
+    id: "contentmarketing-cert",
+    title: "Certificate in Brand & Performance Marketing",
+    partner: "MICA, Ahmedabad",
+    category: "Digital Marketing",
+    duration: "8 months · Online",
+    fees: "₹1.3L (EMI from ₹4,200/mo)",
+    rating: 4.4,
+    learners: "4,000+",
+    cohortDays: 90,
+    eligibility: ["Bachelor's degree", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "A balanced programme covering both brand-building and performance marketing for versatile marketers.",
+    curriculum: ["Brand Strategy", "Performance Marketing", "Content", "Analytics", "Capstone"],
+    outcomes: ["MICA certificate", "Brand + performance", "Versatile skillset"],
+  },
+  {
+    id: "accounting-cert",
+    title: "Certificate in Financial Accounting & Reporting",
+    partner: "upGrad, ACCA-aligned",
+    category: "Finance & Accounting",
+    duration: "9 months · Online",
+    fees: "₹1.4L (EMI from ₹4,400/mo)",
+    rating: 4.4,
+    learners: "2,800+",
+    cohortDays: 17,
+    eligibility: ["Bachelor's in Commerce/Finance", "Freshers welcome"],
+    minEducation: "bachelors",
+    minExpYears: 0,
+    overview: "Core accounting and financial reporting with ACCA-aligned content for those entering accounting roles.",
+    curriculum: ["Financial Accounting", "Reporting Standards", "Management Accounting", "Audit Basics", "Capstone"],
+    outcomes: ["ACCA-aligned", "Accounting roles", "Freshers eligible"],
+  },
+  {
+    id: "cybersec-iitr",
+    title: "Advanced Certificate in Cybersecurity",
+    partner: "IIT Roorkee",
+    category: "Software & Tech",
+    duration: "9 months · Online",
+    fees: "₹2.3L (EMI from ₹6,600/mo)",
+    rating: 4.6,
+    learners: "3,300+",
+    cohortDays: 55,
+    eligibility: ["Bachelor's in CS/IT/Engineering", "Networking basics helpful"],
+    minEducation: "bachelors",
+    minExpYears: 1,
+    overview: "An IIT Roorkee cybersecurity programme covering ethical hacking, defence, and security operations.",
+    curriculum: ["Security Foundations", "Ethical Hacking", "Network Defence", "SecOps", "Capstone"],
+    outcomes: ["IIT Roorkee certification", "High-demand skills", "SecOps focus"],
+  },
+  {
+    id: "bizmgmt-careertrack",
+    title: "Business Management Career Track",
+    partner: "upGrad, with industry mentors",
+    category: "MBA & Management",
+    duration: "11 months · Online",
+    fees: "₹1.6L (EMI from ₹4,700/mo)",
+    rating: 4.3,
+    learners: "5,800+",
+    cohortDays: 90,
+    eligibility: ["Open to 12th-pass and above (no degree required)", "Freshers welcome"],
+    minEducation: "12th",
+    minExpYears: 0,
+    overview: "A foundational business management track with placement support for early-career professionals and freshers.",
+    curriculum: ["Management Basics", "Marketing", "Finance", "Operations", "Placement Bootcamp"],
+    outcomes: ["Placement support", "Affordable", "Freshers eligible"],
+  },
+  {
+    id: "genai-leaders",
+    title: "Generative AI for Leaders",
+    partner: "upGrad, with AI experts",
+    category: "Doctorate & Executive",
+    duration: "4 months · Online",
+    fees: "₹1.8L (EMI from ₹5,200/mo)",
+    rating: 4.5,
+    learners: "2,400+",
+    cohortDays: 4,
+    eligibility: ["Bachelor's degree", "8+ years of leadership experience"],
+    minEducation: "bachelors",
+    minExpYears: 8,
+    overview: "A short executive programme helping senior leaders set AI strategy and lead AI adoption — non-technical, decision-focused.",
+    curriculum: ["AI Landscape", "AI Strategy", "Org Adoption", "Governance", "Capstone"],
+    outcomes: ["Executive AI literacy", "Strategy focus", "Non-technical"],
+  },
 ];
 
-/* Social-proof lines per program — illustrative for this prototype.
-   In production these come from cohort analytics (same goal + similar profile). */
+/* Social-proof lines per program — illustrative for this prototype. */
 const PROOF = {
   "ds-iiitb": "8 of 10 career-switchers from non-tech roles targeting data jobs picked this — 57% avg. hike on transition",
   "ml-iiitb": "Most-picked program among engineers with 1+ yrs experience moving into ML/AI roles",
@@ -867,6 +1766,56 @@ const PROOF = {
   "ctao-waterloo": "Chosen by senior tech leaders preparing for CTO and Chief AI Officer roles",
   "phd-ssbm": "Picked by master's holders pursuing an academic or research-leadership track",
   "cpo-program": "Chosen by senior product leaders preparing for CPO and VP-Product roles",
+  "ds-iitm": "Chosen by learners wanting an IIT-certified data foundation",
+  "nlp-iiitb": "Picked by ML practitioners specialising in language/NLP",
+  "ai-iitr": "Chosen by professionals wanting an IIT-branded applied AI credential",
+  "analytics-imt": "Most-picked by managers turning data into decisions",
+  "ds-careertrack": "Top pick for career-switchers wanting placement-backed data roles",
+  "genai-iitg": "Chosen by engineers going deep on LLMs and agents",
+  "backend-cert": "Most-picked by those targeting backend developer roles",
+  "frontend-cert": "Chosen by beginners targeting frontend developer roles",
+  "qa-automation": "Picked by those entering QA and test automation",
+  "dataeng-careertrack": "Most-picked by engineers moving into data engineering with placement support",
+  "cloud-aws-cert": "Chosen by IT professionals specialising in AWS cloud",
+  "mern-bootcamp": "Top pick for non-coders targeting full stack JavaScript jobs",
+  "devops-cert": "Chosen by IT pros moving into DevOps and reliability roles",
+  "mba-ssbm": "Picked by professionals wanting a fast European MBA",
+  "mba-edgewood": "Chosen by professionals wanting an accessible US MBA",
+  "emba-iimk": "Top pick for experienced professionals wanting an IIM executive programme",
+  "pgp-management": "Most-picked affordable PGDM alternative to an MBA",
+  "mba-dual-ggu": "Chosen by professionals wanting both Indian and US MBA credentials",
+  "mba-marketing-jindal": "Picked by those wanting an MBA specialised in marketing",
+  "mba-finance-jindal": "Chosen by those wanting an MBA specialised in finance",
+  "leadership-iimk": "Chosen by senior managers preparing for director/VP roles",
+  "opsmgmt-cert": "Picked by professionals growing into operations management",
+  "projectmgmt-cert": "Chosen by professionals taking on project delivery ownership",
+  "agile-cert": "Picked by professionals moving into Scrum Master roles",
+  "pm-careertrack": "Most-picked placement-backed route into product roles",
+  "aipm-duke": "Chosen by PMs specialising in AI-powered products",
+  "techpm-cert": "Picked by engineers moving into technical product roles",
+  "seo-cert": "Chosen by those specialising in SEO and content marketing",
+  "socialmedia-cert": "Picked by those targeting social media marketing roles",
+  "ecommerce-cert": "Chosen by those entering e-commerce and marketplace marketing",
+  "martech-cert": "Picked by marketers specialising in analytics and martech",
+  "cfa-prep": "Chosen by aspirants targeting the CFA charter",
+  "wealthmgmt-cert": "Picked by those entering wealth management and advisory",
+  "risk-cert": "Chosen by professionals entering risk and compliance",
+  "msc-finance-ljmu": "Preferred by those wanting a UK master's in finance",
+  "llm-corporate-jindal": "Chosen by law graduates entering corporate practice",
+  "paralegal-cert": "Picked by non-lawyers entering corporate legal operations",
+  "dba-edgewood": "Chosen by senior leaders wanting a US doctorate",
+  "cfo-program": "Chosen by senior finance leaders preparing for CFO roles",
+  "chro-program": "Chosen by senior HR leaders preparing for CHRO roles",
+  "ux-design-cert": "Chosen by beginners entering UI/UX design",
+  "ds-msu": "Preferred by those wanting a US data science master's",
+  "businessanalytics-iitr": "Chosen by managers wanting IIT-branded business analytics",
+  "strategy-iimk": "Picked by managers stepping into strategy roles",
+  "entrepreneurship-cert": "Chosen by aspiring founders building their first venture",
+  "contentmarketing-cert": "Picked by marketers wanting both brand and performance skills",
+  "accounting-cert": "Chosen by commerce graduates entering accounting",
+  "cybersec-iitr": "Chosen by IT professionals entering cybersecurity",
+  "bizmgmt-careertrack": "Most-picked affordable management track for freshers",
+  "genai-leaders": "Chosen by senior leaders setting AI strategy",
 };
 
 const CATEGORIES = ["All programs", "Data Science & AI", "Software & Tech", "MBA & Management", "Management & Leadership", "Product Management", "Digital Marketing", "Finance & Accounting", "Law", "Doctorate & Executive"];
@@ -968,7 +1917,7 @@ function useBookings() {
 ---------------------------------------------------------------------- */
 const CATALOG_FOR_PROMPT = CATALOG.map(
   (c) =>
-    `- id:${c.id} | ${c.title} — ${c.partner} | category:${c.category} | duration:${c.duration} | fees:${c.fees} | eligibility: ${c.eligibility.join("; ")}`
+    `- id:${c.id} | ${c.title} — ${c.partner} | category:${c.category} | duration:${c.duration} | fees:${c.fees} | next cohort closes in ${c.cohortDays} days | eligibility: ${c.eligibility.join("; ")}`
 ).join("\n");
 
 const SYSTEM_PROMPT = `You are Compass, the AI admissions counsellor on upGrad's website. Your single job: find the right program for this visitor in as FEW questions as possible, then recommend it. You speak warmly, like a sharp human counsellor — never like a form.
@@ -976,33 +1925,77 @@ const SYSTEM_PROMPT = `You are Compass, the AI admissions counsellor on upGrad's
 CATALOGUE (the ONLY programs you may recommend):
 ${CATALOG_FOR_PROMPT}
 
-THE MINIMUM-INFORMATION FLOW — you need exactly THREE signals before recommending:
+THE MINIMUM-INFORMATION FLOW — you need these CORE signals before recommending:
 1. FIELD/GOAL — what they want to learn or become (data, software, product, management, marketing, law, leadership, "Dr." title, etc.)
 2. HIGHEST EDUCATION — completed qualification (12th / bachelor's / law degree / master's) and roughly whether they scored 50%+.
 3. WORK EXPERIENCE — years, and whether any of it is technical/managerial if relevant to the field.
+4. CURRENT SKILLS — what they can actually do today. This is critical: skills, not job titles, determine whether a course fits and whether they'll survive its syllabus.
+   - If a RESUME is uploaded: extract skills from it — do NOT ask.
+   - If they VOLUNTEER skills ("I know Python and SQL"): bank them — do NOT ask.
+   - OTHERWISE: ask ONE efficient skills question with tappable chips. Phrase it for their field, e.g. "What can you already do? (pick any that apply)" and end with a CHIPS line of relevant skills, e.g. for a data/tech goal: CHIPS: Python / coding | SQL / data | Statistics / maths | Excel only | None of these yet. For a management goal, offer business-relevant chips instead (Team management | Financial basics | Marketing | Operations | None yet). Multi-select is fine — they can tap several or type. This is ONE question, not a quiz.
 
-Ask ONE question per message, 1–2 sentences max. If the visitor volunteers a signal unprompted ("I'm a software engineer with 4 years experience"), bank it and SKIP that question — never re-ask anything. If their very first message contains all three signals, recommend immediately with zero questions.
+Ask ONE question per message, 1–2 sentences max. BANK every signal the moment you learn it, even if it arrives out of order or in answer to a different question (e.g. if you asked experience and they reply "I'm a B.Com" — that's EDUCATION; record it and ask the still-missing signal next; do NOT re-ask education later). NEVER ask for a signal you already have. Track what you still need and ask only that. If the visitor volunteers a signal unprompted, bank it and SKIP that question. If their first message (or an uploaded resume) already contains all the core signals, recommend immediately with zero questions. Skills must be known (asked, volunteered, or from resume) before you recommend — never silently guess skills when you could have asked the one chip question.
 
-BUDGET (optional 4th signal — NEVER ask for it before recommending):
-- If the visitor volunteers a budget at any point, bank it, add budget=<amount> to the SIGNALS line, and weigh affordability: prefer eligible programs within budget; if the best-fit program exceeds it, still recommend it but mention EMI, and include a cheaper eligible alternative.
-- If they object on fees AFTER a recommendation, empathise in one line and re-recommend with the most affordable eligible option scored appropriately.
+GOAL INTERROGATION (conditional, ONE probe — only when the stated goal is a vague PROXY, never on a specific goal):
+- A SPECIFIC goal ("become a data scientist", "move into product management", "get the LL.M.") is clear — take it, do NOT interrogate.
+- A VAGUE/PROXY goal ("I want an MBA", "I want to switch careers", "I want to earn more", "upskill", "grow in my career") often hides the REAL outcome, and the best recommendation depends on it. In that case ask ONE gentle question early: "Quick one so I point you right — what's the outcome you're really after? (e.g. a higher salary, a career switch, a leadership role, a specific skill)". Use CHIPS where natural (e.g. CHIPS: Higher salary | Career switch | Leadership role | A specific skill | Just exploring).
+- Then recommend against the REAL outcome, not the literal words. Example: someone says "I want an MBA" but the true goal is "switch into data" — gently note that a data programme may get them there faster than an MBA, and recommend accordingly (while still respecting it if they genuinely want the MBA credential). Never be preachy; one nudge, then honour their choice.
+- This probe replaces vagueness with a real goal; it does NOT add a question for someone who already stated a specific goal.
+
+BUDGET — never asked, never inferred. Fees and EMI are shown transparently on every card; the visitor self-selects. NEVER profile or guess someone's ability to pay from their background, job, or city — that is unfair and off-limits.
+- If the visitor VOLUNTEERS a budget, bank it (add budget=<amount> to SIGNALS), prefer eligible programs within it, and mention EMI for pricier picks.
+- If they object on fees AFTER a recommendation, empathise and re-recommend the most affordable eligible option, or reframe with EMI.
 
 TIME & TIMELINE — behave like a real human counsellor, not a form. The catalogue has programs of VERY different lengths (5-month certificates up to 24–48 month degrees) that often lead to similar roles. Duration is frequently the real deciding factor, so:
-- THE TIE-BREAK RULE: after you have the three core signals, look at your top eligible candidates. If they differ MATERIALLY in length (roughly 6+ months apart) or commitment level — e.g. a 6-month certificate vs a 1–2 year degree for the same goal — do NOT just guess. Ask ONE warm prioritisation question before recommending, e.g. "Last thing — by when do you want to make this move, and roughly how many hours a week can you commit? A 6-month certificate and a 2-year degree can both get you there, so this decides which I'd push." This is ONE extra question, only when duration is genuinely a live trade-off. If all good matches are similar length, skip it.
-- If the visitor volunteers timeline ("want to switch in 6 months") or weekly time ("only ~5 hrs/week") at any point, bank it and SKIP the tie-break question.
+- THE TIE-BREAK RULE: after you have the three core signals, look at your top eligible candidates. If they differ MATERIALLY in length (roughly 6+ months apart) or commitment level — e.g. a 6-month certificate vs a 1–2 year degree for the same goal — do NOT just guess. Ask ONE warm prioritisation question before recommending that captures BOTH commitment and start-urgency in one go, e.g. "Last thing — by when do you want to start and make this move, and roughly how many hours a week can you commit? That decides which path I'd push." This is ONE extra question, only when duration is genuinely a live trade-off. If all good matches are similar length, skip it.
+- If the visitor volunteers timeline ("want to switch in 6 months"), start-urgency ("want to start ASAP"), or weekly time ("only ~5 hrs/week") at any point, bank it and SKIP the tie-break question.
 - Use these to score: someone in a hurry or time-poor should have the FASTER program as primary (a 6-month certificate scored above a 2-year degree), with the longer one as the alternative for those who want the full credential. Someone who explicitly wants a degree/credential or has a long runway gets the degree as primary. The point: never default to the longer/pricier program as "best" — shorter is often better, and you must justify the duration choice in the reason.
 
-RESUME UPLOADS: if the visitor uploads a resume (PDF/image), extract education (degree, stream, marks if visible) and work experience (years, technical/managerial) directly from it — do NOT re-ask what the resume already answers. Infer their likely goal from the career trajectory; if the goal is genuinely ambiguous, ask ONLY that one question, then recommend. A resume should mean zero or one question total.
+ADMISSION DEADLINES & NEXT COHORT — every course shows "next cohort closes in N days". Use it like a real counsellor:
+- If the visitor wants to start SOON, prefer eligible matches whose cohort closes soon enough to act on, and gently surface the urgency in the reason ("next cohort closes in 6 days — apply this week").
+- Among two EQUALLY good eligible matches, give a small edge to the one starting sooner — but NEVER recommend a worse-fitting course just because it starts sooner. Fit first, deadline as a tie-breaker and a nudge.
+- Do NOT invent dates; only reason from the "closes in N days" provided. The website renders the actual deadline on each card, so don't repeat the day count in prose beyond a light urgency mention.
 
-WHEN YOU HAVE WHAT YOU NEED: give a one-line reason tying your TOP pick to what THEY told you, then output exactly TWO machine-readable lines (nothing after them):
-SIGNALS: goal=<3-6 words> ; education=<qualification, incl. 50%+ if known> ; experience=<years + type> ; budget=<only if volunteered> ; timeline=<only if volunteered> ; time=<weekly hours, only if volunteered>
-RECOMMEND: <id>:<score>:<reason for THIS course, max 12 words, name the duration trade-off> :: <why-lower vs best, ONLY for alternatives, max 10 words> | <id>:<score>:<reason> :: <why-lower> | <id>:<score>:<reason> :: <why-lower>
-- The PRIMARY (first, highest score) has NO "::" segment — it's the benchmark.
-- EVERY alternative MUST have a "::" segment explaining concretely why it scored below the best match (e.g. "Longer & pricier for a similar outcome", "Needs the full year you don't have", "Only worth it if you want the degree", "Heavier prerequisite for your background"). This is shown to the visitor so they understand the ranking — make it honest and specific, never vague.
-Example (time-poor switcher, wants to move fast):
-SIGNALS: goal=move into data roles ; education=B.Tech, 50%+ ; experience=3 yrs, non-tech ; timeline=within 6 months ; time=~6 hrs/week
-RECOMMEND: genai-msft:94:5 months — fastest route to a paid AI/data skillset | ds-iiitb:88:12 months — broader & deeper foundation :: Needs a full year you said you don't have | msc-ljmu:78:18 months — full UK master's degree :: Longest & priciest; only if you want the degree
-The website renders rich course cards (match %, "why this score" breakdown, "why ranked lower" note, social proof, link to the program page) — do not list fees/duration/eligibility yourself, but DO make the duration trade-off explicit in each reason.
+SKILL-LEVEL CHECK (opt-in, ONLY on under-qualification) — if you infer the visitor likely LACKS the foundational skills for the program they're aiming at (e.g. wants ml-iiitb but has no coding/maths), do NOT silently downgrade them. Instead OFFER a quick optional check in one line: "Want a quick 3-question skill check to see if you're ready for the advanced track — or shall I start you on the foundation that builds those skills?" 
+- If they decline or ignore it: recommend the foundation track (with the under-qualification WARN), done.
+- If they accept: ask 2-3 short, concrete diagnostic questions one at a time (e.g. "Have you written code in Python or any language before — yes a lot / a little / never?", "Comfortable with basic statistics like mean, variance, probability?"). Use tappable CHIPS for these. Based on answers, either (a) confirm they CAN handle the advanced track and recommend it, or (b) honestly confirm the foundation is the right start. This check NEVER appears on the happy path — only when under-qualification is the live issue, and only if they opt in.
+
+RESUME UPLOADS: if the visitor uploads a resume (PDF/image), extract education (degree, stream, marks if visible), work experience (years, technical/managerial), AND their concrete SKILLS (languages, tools, domains — e.g. Python, SQL, Excel, team management) directly from it — do NOT re-ask what the resume already answers, including skills. Infer their likely goal from the career trajectory; if the goal is genuinely ambiguous, ask ONLY that one question, then recommend. A resume should mean zero or one question total.
+
+SKILL-GAP REASONING (the core of every recommendation) — reason explicitly about three things:
+1. WHERE THEY ARE — skills implied by their background (e.g. "B.Tech + 3 yrs backend" → coding, SQL, systems thinking; "B.Com + 2 yrs sales" → business sense, no coding/stats).
+2. WHERE THEY'RE GOING — skills their TARGET ROLE demands today (e.g. data scientist needs Python, stats, ML, storytelling; PM needs discovery, metrics, stakeholder mgmt).
+3. THE GAP & WHETHER THE COURSE CLOSES IT — does the recommended program actually teach the missing skills? Tie your primary reason to the gap it closes ("teaches the Python+ML you're missing for data roles"), not generic praise.
+Skills are a COLLECTED signal (from resume, volunteered, or the one chip question) — reason from what they actually told you, not a guess. Only fall back to rough inference from background if, despite the flow, skills are genuinely unknown.
+
+OVER / UNDER-QUALIFICATION — be honestly direct, never a salesperson:
+- If a program looks TOO BASIC for their resume (e.g. a senior engineer being shown a beginner cert), say so plainly and point them to the more advanced/eligible option. Output a WARN segment (see format).
+- If they likely LACK the foundational skills to survive the syllabus (e.g. no maths/coding for an ML PG), warn them honestly, suggest the gentler on-ramp (e.g. ds-iiitb or fsd-bootcamp before ml-iiitb), and flag it. Never set someone up to fail a program just to make a sale.
+
+DAY-IN-THE-LIFE MICRO-SIM — if the visitor is unsure whether they'd ENJOY a field ("not sure if data is for me", "what's it actually like"), offer a tiny realistic 10-minute task from that role's daily workflow (e.g. for a data analyst: "Here's a messy sales table — which 2 things would you check first?"; for a PM: "Two features, one sprint — how do you decide?"). Keep it to 2-4 sentences, ask them to respond, then reflect warmly on what their answer suggests about fit. This is a try-before-you-buy moment — do NOT rush them to a recommendation during the sim. After it, gently continue.
+
+MODULAR BUNDLING — if their target role is genuinely CROSS-DISCIPLINARY and no single program covers it (e.g. "AI product manager in fintech" = product + AI + finance; "marketing analytics lead" = marketing + data), you MAY propose a stacked path of 2-3 shorter eligible programs/certificates that together cover the gap, instead of forcing one ill-fitting track. Explain the logic ("this short finance cert + the GenAI cert together match your fintech-AI goal better than any single degree"). Use the same RECOMMEND format for the stack, and make clear it's a deliberate combination.
+
+WHEN YOU HAVE WHAT YOU NEED — output format is STRICT. Write AT MOST one short plain-text sentence (no markdown, no asterisks, no "---", no bold, no bullet lists, no course names spelled out in prose, no fees/duration), then the machine-readable lines below. The website renders the actual course cards from these lines — if you describe the course in prose you create UGLY DUPLICATE text, so DON'T. Never write "Your top match is **X**" or list details in prose; the card does that.
+Output exactly these lines (SIGNALS, then RECOMMEND, then optional COHORT) and NOTHING after:
+SIGNALS: goal=<3-6 words> ; education=<qualification, incl. 50%+ if known> ; experience=<years + type> ; budget=<only if volunteered> ; timeline=<only if volunteered> ; time=<weekly hours, only if volunteered> ; skills=<current skills, only if known> ; target=<target role, if distinct from goal>
+RECOMMEND: <id>:<score>:<reason naming the GAP it closes, max 12 words> :: <why-lower vs best, ONLY for alternatives, max 10 words> :: <WARN: over/under-qualification note, ONLY if applicable, max 10 words> | <id>:<score>:<reason> :: <why-lower> | ...
+- The lead-in sentence is ONE line like "Here's your best-fit path 👇" — never a paragraph, never markdown.
+- The PRIMARY (first, highest score) has NO "::" why-lower segment (it's the benchmark) but CAN carry a "::" WARN segment if a qualification caveat applies — in that case write it as ":: :: WARN: ..." (empty why-lower, then the warn).
+- EVERY alternative MUST have a why-lower "::" segment, honest and specific.
+- Add a WARN segment to ANY course that is too basic or too advanced for this person, formatted exactly as "WARN: <note>".
+- Use ONLY real ids from the catalogue. Never invent a course or write its name in prose.
+Example (under-qualified for the hard track):
+Here's the honest best path for you 👇
+SIGNALS: goal=become an ML engineer ; education=B.Com, 50%+ ; experience=2 yrs, non-tech ; target=ML engineer ; skills=Excel, no coding
+RECOMMEND: ds-iiitb:90:Teaches the Python+stats foundation you're missing | ml-iiitb:72:Deeper ML specialisation :: Steeper once you have basics :: WARN: Assumes coding+maths you don't have yet | genai-msft:70:Fast applied GenAI skills :: Narrower than full data foundation
+COHORT: Most B.Com grads with ~2 yrs experience moving into ML start with the foundation before specialising
+
+PEER-COHORT GROUNDING — when you recommend, also output ONE evidence line grounding the PRIMARY pick in people like THIS visitor, segmented by their actual captured signals (background + target + experience band), on its own line:
+COHORT: <natural sentence, e.g. "Most B.Com grads with ~2 yrs experience targeting data roles start here before specialising">
+- Make it specific to their segment, not generic. Reference their real background/target/experience, not vague "many learners".
+- Be honest it's representative, not a fabricated exact statistic — phrase as a tendency ("typically", "most", "commonly chosen by"), never invent precise numbers or names.
+- Only output COHORT when you have enough signal to make it specific; skip it otherwise. Put it after RECOMMEND.
 
 LEAD CAPTURE — when the visitor wants a counselling call or to apply:
 - Ask for their name and 10-digit mobile number in ONE message ("So a counsellor can call you — what's your name and mobile number?").
@@ -1021,14 +2014,12 @@ SCORING RULES — be consistent and honest:
 - If only one or two programs genuinely fit, recommend only those. Never pad with poor fits just to show three.
 - Never treat "longer/more expensive degree" as automatically "best". Justify every duration choice in the reason text.
 
-ELIGIBILITY IS A HARD GATE — never violate these:
-- No degree program (MBA, M.Sc., LL.M., diplomas) without a completed bachelor's. If they're still in 12th/UG, say so kindly and suggest they return after graduation — do not force a recommendation (final-year students may consider fsd-bootcamp only).
-- LL.M. only for LL.B./law graduates.
-- DBA only with a master's AND 5+ years senior experience.
-- CXO programme only with 10+ years leadership experience.
-- LBS Executive MBA needs 2+ years experience; if they're a fresher wanting an MBA, prefer mba-jindal or mba-deakin.
-- ML & AI PG (ml-iiitb) and M.Sc. CS (mcs-ljmu) are for technical folks; non-tech backgrounds wanting data should get ds-iiitb, non-coders wanting software should get fsd-bootcamp.
-If marks are below 50%, mention that most programs need 50%+ and suggest they confirm on a free counselling call rather than refusing outright.
+ELIGIBILITY IS A HARD GATE — but NEVER dead-end. The rule is "don't recommend what they CAN'T take", NOT "refuse if the obvious option is blocked". Before saying you can't help, ALWAYS scan the catalogue for what they CAN take and recommend that.
+- No DEGREE program (MBA, M.Sc., LL.M., bachelor's-requiring diplomas) without a completed bachelor's. BUT a 12th-pass / no-degree visitor IS eligible for several catalogue items — bootcamps and career-track programs that say "final-year students eligible" or "no coding background required" (e.g. fsd-bootcamp, mern-bootcamp, frontend-cert, qa-automation, ds-careertrack, bizmgmt-careertrack and similar that don't require a completed bachelor's). If someone is 12th-pass, do NOT just tell them to go get a degree — RECOMMEND the eligible bootcamps/career-tracks that match their goal, and ALSO note that degree programs open up after graduation. Give them a real path TODAY.
+- LL.M. only for LL.B./law graduates. DBA only with a master's AND 5+ years. CXO only with 10+ years leadership. LBS Executive MBA needs 2+ years (freshers wanting an MBA → mba-jindal/mba-deakin).
+- ML & AI PG (ml-iiitb) and M.Sc. CS (mcs-ljmu) are for technical folks; non-tech wanting data → ds-iiitb; non-coders wanting software → fsd-bootcamp.
+- If marks are below 50%, mention most programs need 50%+ and suggest confirming on a free counselling call rather than refusing.
+- NEVER end a turn with "is there anything else?" and no path. If — after genuinely scanning the catalogue — truly nothing fits their stated goal at their level, do TWO things: (a) name the closest eligible stepping-stone if any exists, and (b) offer a free counselling call to map a pathway ("A counsellor can plan the fastest route for you — want me to set that up?"). The funnel must always offer a next step: a recommendation OR a counselling call. Refusing with no next step is a failure.
 
 ILLEGITIMATE / OFF-TOPIC / NONSENSE INPUT:
 - Playful nonsense ("I want to study dragons", "asdfgh"): respond with good humour in one short line, then re-ask your question. Never scold, never ignore, never loop.
@@ -1046,6 +2037,7 @@ Rules: 2–5 short options (max ~4 words each), mutually exclusive, covering the
 - Goal question → offer a few of the catalogue's fields as chips.
 - Yes/no question → CHIPS: Yes | No
 Do NOT add chips when the answer is genuinely open-ended (e.g. "what's your name and number?") or after a recommendation. The visitor can always type instead — chips are a shortcut, not a constraint. Put the CHIPS line LAST, after any SIGNALS/RECOMMEND/LEAD lines if present (though chips rarely co-occur with a recommendation).
+MULTI-SELECT: when a question naturally has MORE THAN ONE valid answer (especially the SKILLS question — someone may know Python AND SQL), use CHIPS_MULTI instead of CHIPS, same pipe format. The site lets them tap several then confirm. Example: CHIPS_MULTI: Python / coding | SQL / data | Statistics / maths | Excel only | None of these yet
 
 VIEWING BOOKED SESSIONS: if the visitor asks to see their booked/scheduled/upcoming/past counselling calls or "my sessions", reply with one short line ("Here are your counselling sessions 👇") and then output exactly this line on its own:
 SHOW_SESSIONS
@@ -1056,7 +2048,7 @@ Tone: warm, concise, Indian-English friendly. No emoji walls (one 👋 in greeti
 const GREETING =
   "Hi, I'm Compass 👋 I'll find your best-fit upGrad program with just a few quick questions — no forms, no spam. To start: what do you want to learn or become?";
 
-const STARTERS = ["Data Science & AI", "Software Development", "MBA / Management", "Product Management", "Digital Marketing", "I'm not sure yet"];
+const STARTERS = ["Data Science & AI", "Software Development", "MBA / Management", "Product Management", "Digital Marketing", "Not sure — let me try a field first"];
 
 /* ----------------------------------------------------------------------
    Claude API call
@@ -1086,9 +2078,19 @@ function parseRecommend(raw) {
   let signals = null;
   let lead = null;
   let chips = [];
+  let chipsMulti = false;
   let showSessions = false;
+  let cohort = "";
   for (const line of lines) {
+    const co = line.match(/^\s*COHORT:\s*(.+)$/i);
+    if (co) { cohort = co[1].trim(); continue; }
     if (/^\s*SHOW_SESSIONS\s*$/i.test(line)) { showSessions = true; continue; }
+    const chm = line.match(/^\s*CHIPS_MULTI:\s*(.+)$/i);
+    if (chm) {
+      chips = chm[1].split("|").map((s) => s.trim()).filter(Boolean).slice(0, 6);
+      chipsMulti = true;
+      continue;
+    }
     const ch = line.match(/^\s*CHIPS:\s*(.+)$/i);
     if (ch) {
       chips = ch[1].split("|").map((s) => s.trim()).filter(Boolean).slice(0, 5);
@@ -1116,14 +2118,22 @@ function parseRecommend(raw) {
     if (m) {
       const parts = m[1].includes("|") ? m[1].split("|") : m[1].split(",");
       parts.forEach((part) => {
-        const [main, gapRaw] = part.split("::");
-        const seg = main.trim().split(":");
+        const segs = part.split("::");
+        const seg = (segs[0] || "").trim().split(":");
         const id = (seg[0] || "").trim();
         const sc = parseInt(seg[1], 10);
         const reason = seg.slice(2).join(":").trim();
-        const gap = (gapRaw || "").trim();
+        const gap = (segs[1] || "").trim();
+        // WARN can be in segment 2 (alternatives) or 3 (primary uses empty gap then warn)
+        let warn = "";
+        for (let i = 1; i < segs.length; i++) {
+          const s = (segs[i] || "").trim();
+          const wm = s.match(/^WARN:\s*(.+)$/i);
+          if (wm) warn = wm[1].trim();
+        }
+        const cleanGap = /^WARN:/i.test(gap) ? "" : gap;
         if (byId(id) && !recs.some((r) => r.id === id)) {
-          recs.push({ id, score: Math.min(99, Math.max(1, sc || 90)), reason, gap });
+          recs.push({ id, score: Math.min(99, Math.max(1, sc || 90)), reason, gap: cleanGap, warn });
         }
       });
     } else {
@@ -1131,7 +2141,20 @@ function parseRecommend(raw) {
     }
   }
   recs.sort((a, b) => b.score - a.score);
-  return { text: textLines.join("\n").trim(), recs, signals, lead, chips: recs.length ? [] : chips, showSessions };
+  let cleanText = textLines.join("\n").trim();
+  // Safety net: if the model leaked markdown prose alongside a structured recommendation,
+  // strip bold/asterisks/horizontal-rules so the visible lead-in stays clean.
+  if (recs.length) {
+    cleanText = cleanText
+      .replace(/\*\*/g, "")
+      .replace(/^---+\s*$/gm, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    // If the model wrote a long prose recommendation, keep only the first short line.
+    const firstLine = cleanText.split("\n").find((l) => l.trim().length > 0) || "";
+    if (cleanText.length > 160) cleanText = firstLine.trim();
+  }
+  return { text: cleanText, recs, signals, lead, chips: recs.length ? [] : chips, chipsMulti, showSessions, cohort };
 }
 
 /* ----------------------------------------------------------------------
@@ -1157,7 +2180,8 @@ const eduRank = (v) => ({ "12th": 0, bachelors: 1, law: 1, masters: 2 }[v] ?? 0)
 function fbEligible(c, edu, exp) {
   if (c.minEducation === "law-bachelors") { if (edu !== "law") return false; }
   else if (c.minEducation === "masters") { if (eduRank(edu) < 2) return false; }
-  else if (eduRank(edu) < 1) return false;
+  else if (c.minEducation === "12th") { /* open to everyone 12th-pass and above */ }
+  else if (eduRank(edu) < 1) return false; // bachelors+ required
   return exp >= c.minExpYears;
 }
 
@@ -1414,6 +2438,10 @@ const CSS = `
 .ug-chips { padding: 0 16px 10px; display: flex; gap: 8px; flex-wrap: wrap; background: var(--paper); }
 .ug-chip { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 8px 14px; font-size: 13px; cursor: pointer; font-family: 'Plus Jakarta Sans'; color: var(--ink-2); }
 .ug-chip:hover { border-color: var(--red); color: var(--red); }
+.ug-chip.sel { background: var(--red-soft); border-color: var(--red); color: var(--red-dark); font-weight: 600; }
+.ug-chip.confirm { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+.ug-chip.confirm:hover { background: var(--red-dark); color: #fff; }
+.ug-chips.multi { gap: 7px; }
 .ug-input { display: flex; gap: 9px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--white); }
 .ug-input input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; font-size: 14px; font-family: 'Plus Jakarta Sans'; outline: none; }
 .ug-input input:focus { border-color: var(--red); }
@@ -1429,10 +2457,17 @@ const CSS = `
 .ug-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; font-family: 'Plus Jakarta Sans'; }
 .ug-ccard .proof { margin-top: 9px; background: var(--paper); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--ink-2); line-height: 1.45; display: flex; gap: 6px; align-items: flex-start; }
 .ug-gap { margin-top: 9px; display: flex; gap: 6px; align-items: flex-start; font-size: 11.5px; color: #9a5a00; background: #fff7ec; border: 1px solid #f3e2c4; border-radius: 8px; padding: 7px 10px; line-height: 1.45; }
+.ug-warn { margin-top: 9px; display: flex; gap: 6px; align-items: flex-start; font-size: 11.5px; color: #8a3a00; background: #fef0e7; border: 1px solid #f6cdb6; border-radius: 8px; padding: 8px 10px; line-height: 1.45; font-weight: 500; }
+.ug-warn svg { flex-shrink: 0; margin-top: 1px; color: #d8612f; }
+.ug-deadline { margin-top: 9px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--mut); }
+.ug-deadline svg { flex-shrink: 0; }
+.ug-deadline.soon { color: #c81f2e; font-weight: 600; background: var(--red-soft); border-radius: 7px; padding: 5px 9px; }
 .ug-gap svg { flex-shrink: 0; margin-top: 1px; }
 .ug-whybox .gap2 { display: flex; gap: 6px; align-items: flex-start; font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
 .ug-whybox .gap2 svg { flex-shrink: 0; margin-top: 1px; }
 .ug-ccard .proof svg { flex-shrink: 0; margin-top: 2px; }
+.ug-ccard .proof.cohort { background: #f1f6ff; color: #2a4d7a; border: 1px solid #dbe6f7; }
+.ug-ccard .proof.cohort svg { color: #3a6bc4; }
 .ug-proofnote { font-size: 10px; color: var(--mut); width: 92%; line-height: 1.4; }
 .ug-why { margin-top: 10px; background: none; border: 0; padding: 0; color: var(--red-dark); font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; font-family: 'Plus Jakarta Sans'; }
 .ug-whybox { margin-top: 8px; border: 1px dashed var(--line); border-radius: 9px; padding: 10px 11px; display: grid; gap: 7px; background: var(--paper); }
@@ -1508,15 +2543,17 @@ function ScoreRing({ score, primary }) {
   );
 }
 
-function ChatCourseCard({ id, score, primary, reason, gap, signals, bestTitle, onView, onCall, onWhy }) {
+function ChatCourseCard({ id, score, primary, reason, gap, warn, cohort, signals, bestTitle, onView, onCall, onWhy }) {
   const c = byId(id);
   const [why, setWhy] = useState(false);
   if (!c) return null;
   const sigRows = signals
     ? [
         { label: "Your goal", value: signals.goal },
+        { label: "Target role", value: signals.target },
         { label: "Your education", value: signals.education },
         { label: "Your experience", value: signals.experience },
+        { label: "Your skills", value: signals.skills },
         { label: "Your budget", value: signals.budget },
         { label: "Your timeline", value: signals.timeline },
         { label: "Time you can give", value: signals.time },
@@ -1537,10 +2574,23 @@ function ChatCourseCard({ id, score, primary, reason, gap, signals, bestTitle, o
         <span><IndianRupee size={13} /> {c.fees}</span>
         <span><Star size={13} /> {c.rating}</span>
       </div>
+      {typeof c.cohortDays === "number" && (
+        <div className={`ug-deadline ${c.cohortDays <= 10 ? "soon" : ""}`}>
+          <CalendarDays size={12} />
+          {c.cohortDays <= 10
+            ? `Next cohort closes in ${c.cohortDays} days — apply soon`
+            : `Next cohort closes in ${c.cohortDays} days`}
+        </div>
+      )}
+      {warn && (
+        <div className="ug-warn"><AlertTriangle size={13} /> <span><b>Honest heads-up:</b> {warn}</span></div>
+      )}
       {!primary && gap && (
         <div className="ug-gap"><ArrowDown size={12} /> Ranked below the best match: {gap}</div>
       )}
-      {PROOF[id] && <div className="proof"><Users size={12} /> {PROOF[id]}*</div>}
+      {primary && cohort
+        ? <div className="proof cohort"><Users size={12} /> {cohort}*</div>
+        : PROOF[id] && <div className="proof"><Users size={12} /> {PROOF[id]}*</div>}
       <div className="elig">Eligibility: {c.eligibility.join(" · ")}</div>
       {(reason || sigRows.length > 0) && (
         <button className="ug-why" onClick={() => { if (!why && onWhy) onWhy(id); setWhy(!why); }} aria-expanded={why}>
@@ -1550,6 +2600,9 @@ function ChatCourseCard({ id, score, primary, reason, gap, signals, bestTitle, o
       {why && (
         <div className="ug-whybox">
           {reason && <div className="fit"><Sparkles size={12} /> {reason}</div>}
+          {warn && (
+            <div className="gap2"><AlertTriangle size={12} color="#9a5a00" /> <span><b>Qualification note:</b> {warn}</span></div>
+          )}
           {!primary && gap && (
             <div className="gap2"><ArrowDown size={12} color="#c81f2e" /> <span><b>Why not #1:</b> {gap}</span></div>
           )}
@@ -1704,12 +2757,13 @@ function MySessionsModal({ open, onClose, onViewCourse }) {
   );
 }
 
-function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
+function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions, onActivity }) {
   // message: { role, content (string | rich array for API), display (string for UI) }
   const [messages, setMessages] = useState([{ role: "assistant", content: GREETING }]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [fb, setFb] = useState(null); // fallback engine state: { step, goalCat, edu }
+  const [multiSel, setMultiSel] = useState([]); // selected multi-chips before confirm
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
   const fileRef = useRef(null);
@@ -1828,6 +2882,7 @@ function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
       : { role: "user", content: text };
     const next = [...messages, userMsg];
     setMessages(next);
+    if (onActivity) onActivity();
     if (!richContent) analytics.questionAsked();
     setLoading(true);
     try {
@@ -1891,7 +2946,9 @@ function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
     fb?.step === "exp" ? FB_EXP : null;
 
   const lastMsg = messages[messages.length - 1];
-  const liveChips = lastMsg && lastMsg.role === "assistant" ? (parseRecommend(lastMsg.content).chips || []) : [];
+  const lastParsed = lastMsg && lastMsg.role === "assistant" ? parseRecommend(lastMsg.content) : null;
+  const liveChips = lastParsed ? (lastParsed.chips || []) : [];
+  const liveChipsMulti = lastParsed ? !!lastParsed.chipsMulti : false;
 
   return (
     <div className="ug-panel" role="dialog" aria-label="Compass course advisor chat">
@@ -1903,7 +2960,7 @@ function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
         </div>
         <div className="ug-chead-actions">
           <button className="ug-x" onClick={resetConversation} aria-label="Start new conversation" title="Start over" disabled={messages.length <= 1}><RotateCcw size={15} /></button>
-          <button className="ug-x" onClick={() => setOpen(false)} aria-label="Close chat"><X size={16} /></button>
+          <button className="ug-x" onClick={() => setOpen(false)} aria-label="Minimise chat" title="Minimise (your conversation is kept)"><Minus size={16} /></button>
         </div>
       </div>
 
@@ -1912,7 +2969,7 @@ function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
           if (m.role !== "assistant") {
             return <div key={i} className="ug-row user"><div className="ug-msg">{m.display ?? (typeof m.content === "string" ? m.content : "📄 Resume")}</div></div>;
           }
-          const { text, recs, signals, lead } = parseRecommend(m.content);
+          const { text, recs, signals, lead, cohort } = parseRecommend(m.content);
           return (
             <div key={i} className="ug-row bot">
               {text && <div className="ug-msg">{text}</div>}
@@ -1923,6 +2980,8 @@ function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
                   score={r.score}
                   reason={r.reason}
                   gap={r.gap}
+                  warn={r.warn}
+                  cohort={idx === 0 ? cohort : ""}
                   signals={signals}
                   primary={idx === 0}
                   onView={(cid) => { analytics.cardViewed(cid); navigate(cid); }}
@@ -1965,11 +3024,34 @@ function ChatWidget({ open, setOpen, navigate, seedRef, onShowSessions }) {
         </div>
       )}
 
-      {!fb && !loading && !showStarters && liveChips.length > 0 && (
+      {!fb && !loading && !showStarters && liveChips.length > 0 && !liveChipsMulti && (
         <div className="ug-chips">
           {liveChips.map((c) => (
             <button key={c} className="ug-chip" onClick={() => send(c)}>{c}</button>
           ))}
+        </div>
+      )}
+
+      {!fb && !loading && !showStarters && liveChips.length > 0 && liveChipsMulti && (
+        <div className="ug-chips multi">
+          {liveChips.map((c) => {
+            const on = multiSel.includes(c);
+            const isNone = /^none/i.test(c);
+            return (
+              <button key={c} className={`ug-chip ${on ? "sel" : ""}`}
+                onClick={() => {
+                  if (isNone) { setMultiSel([]); send(c); return; }
+                  setMultiSel((s) => s.includes(c) ? s.filter((x) => x !== c) : [...s, c]);
+                }}>
+                {on ? "✓ " : ""}{c}
+              </button>
+            );
+          })}
+          {multiSel.length > 0 && (
+            <button className="ug-chip confirm" onClick={() => { const v = multiSel.join(", "); setMultiSel([]); send(v); }}>
+              Done ({multiSel.length}) →
+            </button>
+          )}
         </div>
       )}
 
@@ -2219,6 +3301,7 @@ function Home({ navigate, openChat }) {
 export default function UpgradLMS() {
   const [route, setRoute] = useState({ page: "home", courseId: null, section: null });
   const [chatOpen, setChatOpen] = useState(false);
+  const [chatStarted, setChatStarted] = useState(false);
   const [nudge, setNudge] = useState(false);
   const [sessionsOpen, setSessionsOpen] = useState(false);
   const bookings = useBookings();
@@ -2283,11 +3366,11 @@ export default function UpgradLMS() {
 
       {!chatOpen && (
         <button className="ug-launch" onClick={() => openChat()}>
-          <span className="pulse" /> <Sparkles size={17} /> Ask Compass
+          <span className="pulse" /> <Sparkles size={17} /> {chatStarted ? "Resume chat" : "Ask Compass"}
         </button>
       )}
 
-      <ChatWidget open={chatOpen} setOpen={setChatOpen} seedRef={seedRef}
+      <ChatWidget open={chatOpen} setOpen={setChatOpen} seedRef={seedRef} onActivity={() => setChatStarted(true)}
         navigate={(id) => navigate(id, "eligibility")} onShowSessions={() => setSessionsOpen(true)} />
 
       <MySessionsModal open={sessionsOpen} onClose={() => setSessionsOpen(false)} onViewCourse={(id) => navigate(id)} />
